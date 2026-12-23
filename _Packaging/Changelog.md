@@ -1,6 +1,13 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 2.3
+### Fixed
+- Refreshing a dropdown on the Classic clients no longer writes the `numButtons` field onto Blizzard's `DropDownList` frames, which could taint them
+
+### Changed
+- Library version 1 → 2, so this copy replaces an older embedded one
+
 ## 2.2 - 2026-10-22
 ### Added
 - MenuBuilder: `New(config)` takes `modern = true` to build that menu with Blizzard's menu system on any client, not only Retail; set it up with `SetupMenuForModern` or open it with `ShowPopup`, as on Retail. WoW Forever runs Retail's interface and has Blizzard's menus. Without the field every builder works as before
