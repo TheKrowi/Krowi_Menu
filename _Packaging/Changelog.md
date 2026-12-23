@@ -3,7 +3,7 @@ All notable changes to this project will be documented in this file.
 
 ## 2.3
 ### Fixed
-- Refreshing a dropdown on the Classic clients no longer writes the `numButtons` field onto Blizzard's `DropDownList` frames, which could taint them
+- Menu (Classic): `UIDropDownMenu_Refresh` no longer writes the `numButtons` field onto Blizzard's `DropDownList` frames itself
 
 ### Changed
 - Library version 1 → 2, so this copy replaces an older embedded one

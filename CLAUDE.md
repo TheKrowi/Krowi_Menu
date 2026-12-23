@@ -17,7 +17,7 @@ Each Lua file registers its own LibStub entry through LibMan, and LibStub keeps 
 
 | File | LibStub entry | Registration | Minor |
 |---|---|---|---|
-| `Krowi_Menu.lua` | `Krowi_Menu_2` | `KROWI_LIBMAN:NewLibrary('Krowi_Menu_2', 1, {...})`, line 8 | 1 |
+| `Krowi_Menu.lua` | `Krowi_Menu_2` | `KROWI_LIBMAN:NewLibrary('Krowi_Menu_2', 2, {...})`, line 8 | 2 |
 | `Krowi_MenuItem.lua` | `Krowi_Menu_2_MenuItem` | `KROWI_LIBMAN:NewSubmodule('MenuItem', 0)`, line 8 | 0 |
 | `Krowi_MenuUtil.lua` | `Krowi_Menu_2_MenuUtil` | `KROWI_LIBMAN:NewSubmodule('MenuUtil', 0)`, line 11 | 0 |
 | `Krowi_MenuBuilder.lua` | `Krowi_Menu_2_MenuBuilder` | `KROWI_LIBMAN:NewSubmodule('MenuBuilder', 2)`, line 11 | 2 |
@@ -93,7 +93,7 @@ What exercises what:
 
 ## Known debt (verified 2026-10-17)
 
-- On Classic, `lib:UIDropDownMenu_Refresh` writes a field on Blizzard's `DropDownList<level>` frame (`listFrame.numButtons = listFrame.numButtons or 0`, `Krowi_Menu.lua:158`), against the workspace taint rule. Nothing breaks today because Blizzard's next open rewrites it securely; read it into a local instead (and use that at line 163).
+- On Classic, opening a menu, and every checkbox that refreshes one, still runs Blizzard's own dropdown code from addon code, which writes `numButtons` onto `DropDownList<level>` (classic `UIDropDownMenu.lua`). `lib:UIDropDownMenu_Refresh` itself no longer writes it (2.3).
 - A MenuBuilder upgrade does not reach builders made before it: every copy makes fresh class tables (`local menuBuilder = {}`, `Krowi_MenuBuilder.lua:14`, and `modernMenuBuilder`) that `New` sets as the metatable (line 55), and consumers make builders at file load (Krowi_AchievementFilter `Gui/RightClickMenu/AchievementMenu/AchievementMenu.lua:6`). Nothing shows today because the first-loaded copy is also the newest.
 - On Classic, the root menu converts an item the moment it is added (`Krowi_Menu.lua:53-55`) and `AddFull` returns nothing (57-59). So the `Create*` methods return nil for root-level items, `SetElementEnabled` on them does nothing, and a submenu must be complete before it is attached to the root.
 - `_Packaging/Description.md`, and so `README.md`, names libraries that do not exist: `Krowi_MenuItem_2`, `Krowi_MenuUtil_2` and `Krowi_MenuBuilder_2` (lines 61, 85, 255, 272, 291); the real entries are `Krowi_Menu_2_MenuItem` and so on, and consumers use `KROWI_LIBMAN:GetLibrary('Krowi_Menu_2').MenuBuilder`. It also promises popup dialog links in MenuItem (line 17), which has none. The 2.0 changelog repeats the wrong names.

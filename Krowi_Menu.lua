@@ -155,7 +155,7 @@ function lib:UIDropDownMenu_Refresh(frame, useValue, dropdownLevel)
 		dropdownLevel = UIDROPDOWNMENU_MENU_LEVEL
 	end
 	local listFrame = _G['DropDownList'..dropdownLevel]
-	local numButtons = listFrame.numButtons or 0 -- Blizzard's frame: a field written here would taint its dropdowns
+	local numButtons = listFrame.numButtons or 0 -- Blizzard's frame: read its field, never write it
 	-- Just redraws the existing menu
 	for i = 1, UIDROPDOWNMENU_MAXBUTTONS do
 		local button = _G['DropDownList'..dropdownLevel..'Button'..i]
