@@ -1,7 +1,7 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## 2.3
+## 2.3 - 2026-12-24
 ### Fixed
 - Menu (Classic): `UIDropDownMenu_Refresh` no longer writes the `numButtons` field onto Blizzard's `DropDownList` frames itself
 
