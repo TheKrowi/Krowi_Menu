@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - Library version 1 → 2, so this copy replaces an older embedded one
+- Updated supported interfaces: `120105 → 120107` (Midnight 12.1.7)
 
 ## 2.2 - 2026-10-22
 ### Added

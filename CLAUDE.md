@@ -7,7 +7,7 @@ There is no build, lint or test step: a consumer addon in the game is the test h
 ## Clients and loading
 
 - `Krowi_Menu.toc` loads `Krowi_Menu.xml`, which loads `Krowi_Menu.lua`, `Krowi_MenuItem.lua`, `Krowi_MenuUtil.lua` and `Krowi_MenuBuilder.lua` in that order. No saved variables, no declared dependencies.
-- `## Interface: 120105, 50504, 20506, 16001, 11509`: Retail 12.1.5, Mists Classic 5.5.4, TBC Anniversary 2.5.6, WoW Forever 1.60.1 and Classic Era 1.15.9 (2.2). It only matters for a standalone install, the README badges and the upload's game versions.
+- `## Interface: 120107, 50504, 20506, 16001, 11509`: Retail 12.1.7, Mists Classic 5.5.4, TBC Anniversary 2.5.6, WoW Forever 1.60.1 and Classic Era 1.15.9 (2.3). It only matters for a standalone install, the README badges and the upload's game versions.
 - It needs `KROWI_LIBMAN` (Krowi_Util's `LibMan.lua`) and LibStub loaded first. Every consumer includes `Krowi_Util.xml` before `Krowi_Menu.xml` in its `Libs/Files.xml`, and runs `Libs/Libs.lua` after it.
 - Client split: `if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then return end` in `Krowi_Menu.lua:228`, `Krowi_MenuUtil.lua:40` and `Krowi_MenuBuilder.lua:277`. Retail stops there; every other client runs the code below it, which redefines the methods for `UIDropDownMenu`. Since 2.2 MenuBuilder first copies the Retail methods into `modernMenuBuilder`, which `New` uses for a builder made with `config.modern` on any client: WoW Forever (project `WOW_PROJECT_CAMELOT`, so not `MAINLINE`) runs Retail's interface. The Classic clients ship `Blizzard_Menu` and `WowStyle1FilterDropdownTemplate` too (wow-ui-source `classic`, `classic_era`, `classic_anniversary`), so the split is a choice, not a client limit.
 
